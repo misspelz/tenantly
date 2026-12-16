@@ -1,6 +1,7 @@
 "use client";
 
 import { SignInSchema } from "@tenantly/contracts";
+import { Button, Input } from "@tenantly/ui/components";
 import { useRouter } from "next/navigation";
 import { useState, type SyntheticEvent } from "react";
 
@@ -54,13 +55,16 @@ export function SignInForm() {
 
   return (
     <form
+      className="grid gap-5"
       onSubmit={(event) => {
         void handleSubmit(event);
       }}
     >
-      <div>
-        <label htmlFor="email">Email</label>
-        <input
+      <div className="grid gap-2">
+        <label className="text-sm font-medium" htmlFor="email">
+          Email address
+        </label>
+        <Input
           autoComplete="email"
           id="email"
           name="email"
@@ -72,9 +76,11 @@ export function SignInForm() {
           value={email}
         />
       </div>
-      <div>
-        <label htmlFor="password">Password</label>
-        <input
+      <div className="grid gap-2">
+        <label className="text-sm font-medium" htmlFor="password">
+          Password
+        </label>
+        <Input
           autoComplete="current-password"
           id="password"
           name="password"
@@ -86,10 +92,17 @@ export function SignInForm() {
           value={password}
         />
       </div>
-      {error ? <p role="alert">{error}</p> : null}
-      <button disabled={isSubmitting} type="submit">
+      {error ? (
+        <p
+          className="rounded-lg border border-destructive/35 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+          role="alert"
+        >
+          {error}
+        </p>
+      ) : null}
+      <Button className="w-full" disabled={isSubmitting} type="submit" variant="accent">
         {isSubmitting ? "Signing in..." : "Sign in"}
-      </button>
+      </Button>
     </form>
   );
 }

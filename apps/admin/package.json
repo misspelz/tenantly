@@ -12,11 +12,13 @@
   },
   "dependencies": {
     "@tenantly/contracts": "workspace:*",
+    "@tenantly/ui": "workspace:*",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "catalog:",
     "@tenantly/eslint-config": "workspace:*",
     "@tenantly/typescript-config": "workspace:*",
     "@types/node": "catalog:",

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import "./globals.css";
+
 export const metadata: Metadata = {
   title: "Tenantly Admin",
-  description: "Manage your properties, tenants and rent.",
+  description: "A considered workspace for managing your properties and tenants.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

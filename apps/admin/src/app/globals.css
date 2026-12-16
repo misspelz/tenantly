@@ -1,0 +1,4 @@
+@import "@tenantly/ui/styles.css";
+
+@source "../";
+@source "../../../../packages/ui/src";

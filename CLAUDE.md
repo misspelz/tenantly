@@ -33,7 +33,7 @@ A property-management dashboard for Nigerian landlords, built as a portfolio pro
 | `apps/web`           | Next.js marketing site                                                     |
 | `apps/admin`         | Next.js App Router dashboard                                               |
 | `apps/api`           | Hono + Postgres via Drizzle (Docker locally, Neon hosted)                  |
-| `packages/ui`        | Tailwind v4 design system + Storybook (a11y addon)                         |
+| `packages/ui`        | Tailwind v4 + shadcn/ui-based components + Storybook (a11y addon)          |
 | `packages/contracts` | Zod schemas shared by api and admin, built to `dist/`                      |
 | Shared config        | `packages/typescript-config`, `packages/eslint-config`, Prettier           |
 | Quality              | husky + lint-staged + commitlint (Conventional Commits), GitHub Actions CI |
@@ -50,7 +50,7 @@ A property-management dashboard for Nigerian landlords, built as a portfolio pro
 7. **Extras + marketing site:** photo uploads, rent reminder emails, live updates, landing page, logo and favicon
 8. **Ship:** unit + Playwright tests, CI with caching, deploy the apps and marketing site, README, decision log
 
-**Current:** week 4 complete (authentication and RBAC); next is the core dashboard.
+**Current:** week 5 complete (dashboard UI foundation and property, unit and tenant registers); next is the money workflows.
 
 ## Habits
 
