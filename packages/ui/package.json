@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./components": "./src/components/index.ts",
     "./styles.css": "./src/styles.css"
   },
   "scripts": {

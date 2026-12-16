@@ -3,6 +3,7 @@
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
 @theme inline {
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -11,31 +12,63 @@
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
   --color-ring: var(--ring);
 }
 
 :root {
   color-scheme: light;
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e2e8f0;
-  --primary: #059669;
-  --primary-foreground: #ffffff;
-  --ring: #10b981;
+  --background: #f5f2e9;
+  --foreground: #1d2b24;
+  --card: #fffdf8;
+  --muted: #ebe7dc;
+  --muted-foreground: #657269;
+  --border: #dcd7ca;
+  --primary: #194535;
+  --primary-foreground: #fffdf8;
+  --secondary: #e4e9e1;
+  --secondary-foreground: #274c3c;
+  --accent: #a65337;
+  --accent-foreground: #fffaf5;
+  --destructive: #a63832;
+  --input: #d1cbbd;
+  --ring: #ad6748;
 }
 
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --background: #020617;
-  --foreground: #f8fafc;
-  --card: #0f172a;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --border: #334155;
-  --primary: #34d399;
-  --primary-foreground: #022c22;
-  --ring: #34d399;
+  --background: #17231d;
+  --foreground: #f1eee5;
+  --card: #202e26;
+  --muted: #2b3930;
+  --muted-foreground: #b1b9ad;
+  --border: #455248;
+  --primary: #a7c7ae;
+  --primary-foreground: #15241b;
+  --secondary: #35473b;
+  --secondary-foreground: #e6eee5;
+  --accent: #d48d6e;
+  --accent-foreground: #241a16;
+  --destructive: #e27e72;
+  --input: #4a574d;
+  --ring: #d48d6e;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
 }

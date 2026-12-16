@@ -2,7 +2,7 @@
 
 A property-management dashboard for Nigerian landlords: properties, units, tenants, leases, rent tracking and a payments ledger, in one place.
 
-> **Status:** in progress, week 3 of 8. The monorepo shell, UI foundation, shared contracts, and API/database foundation are complete. Product features are not implemented yet. See the [roadmap](#roadmap).
+> **Status:** in progress, week 6 of 8. Weeks 1–5 are complete, including property, unit and tenant-contact registers with role-scoped access. See the [roadmap](#roadmap).
 
 ## What it does
 
@@ -11,21 +11,21 @@ A property-management dashboard for Nigerian landlords: properties, units, tenan
 - **Rent:** what's due, what's overdue, and from whom
 - **Payments ledger:** every payment recorded in kobo (₦1 = 100 kobo), never floating-point naira
 - **Maintenance:** requests logged against a unit and tracked to completion
-- **Roles:** owner, property manager and accountant, each seeing and doing only what their role allows
+- **Roles:** owners see and create their properties; property managers and accountants see only properties assigned to them, enforced by the API
 
 ## Stack
 
-| Area           | Choice                                                                             |
-| -------------- | ---------------------------------------------------------------------------------- |
-| Monorepo       | pnpm workspaces with a version catalog, Turborepo                                  |
-| Language       | TypeScript (strict)                                                                |
-| Marketing site | Next.js (`apps/web`)                                                               |
-| Dashboard      | Next.js App Router (`apps/admin`)                                                  |
-| API            | Hono, Drizzle ORM, Postgres (Docker locally, Neon hosted) (`apps/api`)             |
-| Design system  | Tailwind CSS v4, Storybook with accessibility checks (`packages/ui`)               |
-| Shared schemas | Zod, used by both the API and the dashboard (`packages/contracts`)                 |
-| Auth           | Email and password; session in an httpOnly cookie; role checks enforced in the API |
-| Quality        | ESLint, Prettier, husky, commitlint, GitHub Actions                                |
+| Area           | Choice                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| Monorepo       | pnpm workspaces with a version catalog, Turborepo                                                |
+| Language       | TypeScript (strict)                                                                              |
+| Marketing site | Next.js (`apps/web`)                                                                             |
+| Dashboard      | Next.js App Router (`apps/admin`)                                                                |
+| API            | Hono, Drizzle ORM, Postgres (Docker locally, Neon hosted) (`apps/api`)                           |
+| Design system  | Tailwind CSS v4, shadcn/ui-based components, Storybook with accessibility checks (`packages/ui`) |
+| Shared schemas | Zod, used by both the API and the dashboard (`packages/contracts`)                               |
+| Auth           | Email and password; session in an httpOnly cookie; role checks enforced in the API               |
+| Quality        | ESLint, Prettier, husky, commitlint, GitHub Actions                                              |
 
 ## Repository layout
 
@@ -75,7 +75,7 @@ pnpm build
 | 2    | UI foundation: tokens, dark mode, Storybook; shared contracts                                              | Complete |
 | 3    | API and database: schema, migrations, seed data, errors, pagination                                        | Complete |
 | 4    | Authentication and role-based access, end to end                                                           | Complete |
-| 5    | Dashboard: properties, units, tenants                                                                      |          |
+| 5    | Dashboard: properties, units, tenants                                                                      | Complete |
 | 6    | Money: leases, rent, payments ledger, overview charts                                                      |          |
 | 7    | Extras, marketing site, and brand assets: uploads, reminders, live updates, landing page, logo and favicon |          |
 | 8    | Tests, CI, and deployment for the apps and marketing site                                                  |          |

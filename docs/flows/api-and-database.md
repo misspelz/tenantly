@@ -44,13 +44,13 @@ Run the seed to create the deterministic example property and development owner:
 pnpm --filter @tenantly/api db:seed
 ```
 
-The fixed property UUID and `ON CONFLICT DO NOTHING` make the seed repeatable. The owner email is trimmed and lowercased before insertion; an existing owner with that email is left unchanged.
+The fixed property, unit and tenant UUIDs with conflict-safe inserts make the seed repeatable. The owner email is trimmed and lowercased before insertion; an existing owner with that email is left unchanged. If that email belongs to a non-owner account, the seed stops rather than assigning ownership to the wrong role.
 
 ## API conventions
 
 `GET /health` checks the database connection and returns `{ "status": "ok", "database": "ok" }` when available.
 
-`POST /properties` validates its request using `CreatePropertySchema` from `@tenantly/contracts`, inserts the property, and returns it with HTTP 201. `GET /properties` accepts `page` (default 1) and `pageSize` (default 20, maximum 100). Its response shape is:
+`POST /properties` is owner-only, validates its request using `CreatePropertySchema` from `@tenantly/contracts`, records the authenticated owner, and returns the property with HTTP 201. `GET /properties` accepts `page` (default 1) and `pageSize` (default 20, maximum 100); owners see properties they own, while managers and accountants see only assigned properties. Its response shape is:
 
 ```json
 {
@@ -63,6 +63,12 @@ The fixed property UUID and `ON CONFLICT DO NOTHING` make the seed repeatable. T
   }
 }
 ```
+
+Owners can use `GET /properties/:propertyId/assignments` to list assigned staff, `POST` to assign an existing property-manager or accountant account by email, and `DELETE /properties/:propertyId/assignments/:userId` to revoke access. All three routes check that the authenticated owner owns the property. Duplicate assignments are idempotent. User invitations and account creation are not yet supported.
+
+`GET /properties/:propertyId/units` returns a paginated unit register for a property the user can access. Owners and assigned property managers can add a unit with `POST` using a unique label of up to 80 characters. Accountants have read-only access. A duplicate label within the same property returns HTTP 409.
+
+`GET /properties/:propertyId/tenants` returns paginated property-level tenant contacts. Owners and assigned property managers can add contacts with `POST`, using a required full name and optional phone number. Accountants have read-only access. These contacts do not imply unit occupancy; leases will link tenants to units and represent occupancy history.
 
 Errors use one envelope: `{ "error": { "code": "...", "message": "...", "details": [] } }`. `details` is included for validation failures. Malformed JSON returns `INVALID_JSON` with HTTP 400; schema and pagination failures return `VALIDATION_ERROR` with HTTP 400; unknown routes return `NOT_FOUND` with HTTP 404. Unexpected errors are logged server-side and return a generic `INTERNAL_SERVER_ERROR` with HTTP 500.
 

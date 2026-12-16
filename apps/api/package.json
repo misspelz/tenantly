@@ -10,6 +10,7 @@
     "db:generate": "drizzle-kit generate --config=drizzle.config.js",
     "db:migrate": "drizzle-kit migrate --config=drizzle.config.js",
     "db:seed": "tsx src/db/seed.ts",
+    "test": "tsx --test test/property-access.test.ts",
     "lint": "eslint . --max-warnings=0",
     "check-types": "tsc --noEmit"
   },

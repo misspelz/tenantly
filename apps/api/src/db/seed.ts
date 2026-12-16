@@ -1,8 +1,9 @@
 import { SignInSchema } from "@tenantly/contracts";
+import { eq } from "drizzle-orm";
 
 import { hashPassword } from "../auth/password.js";
 import { db, pool } from "./index.js";
-import { properties, users } from "./schema.js";
+import { properties, tenants, units, users } from "./schema.js";
 
 try {
   if (process.env["NODE_ENV"] === "production") {
@@ -32,25 +33,60 @@ try {
     throw new Error("DEV_OWNER_PASSWORD must be no more than 1024 characters long.");
   }
 
-  await db
-    .insert(properties)
-    .values({
-      id: "11111111-1111-4111-8111-111111111111",
-      name: "Example property",
-      address: "1 Example Street, Lagos",
-    })
-    .onConflictDoNothing();
-
-  await db
+  const [insertedOwner] = await db
     .insert(users)
     .values({
       email: email.data,
       passwordHash: await hashPassword(password),
       role: "owner",
     })
-    .onConflictDoNothing({ target: users.email });
+    .onConflictDoNothing({ target: users.email })
+    .returning({ id: users.id, role: users.role });
+  const [owner] = insertedOwner
+    ? [insertedOwner]
+    : await db
+        .select({ id: users.id, role: users.role })
+        .from(users)
+        .where(eq(users.email, email.data))
+        .limit(1);
 
-  console.info("Development property and owner seeds are ready.");
+  if (owner?.role !== "owner") {
+    throw new Error("DEV_OWNER_EMAIL must belong to an owner account.");
+  }
+
+  await db
+    .insert(properties)
+    .values({
+      id: "11111111-1111-4111-8111-111111111111",
+      ownerUserId: owner.id,
+      name: "Example property",
+      address: "1 Example Street, Lagos",
+    })
+    .onConflictDoUpdate({
+      target: properties.id,
+      set: { ownerUserId: owner.id },
+    });
+
+  await db
+    .insert(units)
+    .values({
+      id: "22222222-2222-4222-8222-222222222222",
+      propertyId: "11111111-1111-4111-8111-111111111111",
+      label: "Flat 1",
+    })
+    .onConflictDoNothing();
+
+  await db
+    .insert(tenants)
+    .values({
+      id: "33333333-3333-4333-8333-333333333333",
+      propertyId: "11111111-1111-4111-8111-111111111111",
+      fullName: "Example tenant",
+      phone: null,
+    })
+    .onConflictDoNothing();
+
+  console.info("Development owner, property, unit and tenant seeds are ready.");
 } finally {
   await pool.end();
 }
