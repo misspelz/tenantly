@@ -10,7 +10,7 @@ catalog:
   # Matches the Node major we run (.nvmrc), so types never offer APIs Node 24 lacks.
   "@types/node": 24.19.2
   eslint: 10.14.0
-  next: 16.4.4
+  next: 16.4.6
   react: 19.3.1
   react-dom: 19.3.1
   "@types/react": 19.3.0
